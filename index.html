@@ -1535,6 +1535,68 @@ img.tbl-item-thumb:hover{
 }
 .xl-flt-foot button.ok{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;border-color:var(--green-d)}
 
+
+/* ============ GANDOULA PROFIT & MARGIN + SALES IMPACT ============ */
+.gnd-panel{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow-sm);
+}
+[data-theme="dark"] .gnd-panel{
+  background:linear-gradient(155deg,var(--glass-bg-elevated) 0%,var(--glass-bg) 100%);
+  border-color:var(--glass-border);
+}
+.gnd-form-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end;
+}
+.gnd-field{display:flex;flex-direction:column;gap:4px;position:relative}
+.gnd-field label{
+  font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.45px;
+}
+.gnd-field input,.gnd-field select{
+  padding:6px 9px;font-size:12px;height:31px;border-radius:8px;
+}
+.gnd-suggest-box{
+  position:absolute;top:100%;left:0;right:0;z-index:60;
+  background:var(--card);border:1px solid var(--green-l);border-radius:9px;
+  max-height:200px;overflow-y:auto;box-shadow:0 12px 28px rgba(0,0,0,.35);display:none;
+}
+[data-theme="dark"] .gnd-suggest-box{background:#0d172a}
+.gnd-suggest-box.show{display:block}
+.gnd-suggest-item{
+  padding:6px 10px;font-size:11.5px;cursor:pointer;border-bottom:1px solid var(--border-2);
+  display:flex;flex-direction:column;gap:2px;
+}
+.gnd-suggest-item:hover{background:var(--table-hover)}
+.gnd-chips-wrap{
+  display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px;padding-top:10px;
+  border-top:1px solid var(--border-2);
+}
+.gnd-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;
+  border:1px solid var(--border);background:var(--input-bg);color:var(--text);
+  font-size:11.5px;font-weight:700;cursor:pointer;transition:all .14s var(--ease-snappy);
+}
+.gnd-chip:hover{border-color:var(--green-l)}
+.gnd-chip.active{
+  background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;border-color:var(--green-d);
+}
+.gnd-summary-kpis{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-bottom:14px;
+}
+.gnd-mini-kpi{
+  background:var(--input-bg);border:1px solid var(--border);border-radius:11px;padding:10px 12px;
+}
+.gnd-mini-kpi .gl{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.gnd-mini-kpi .gv{font-size:16px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.gnd-tbl-wrap{overflow:auto;max-height:360px;border:1px solid var(--border-2);border-radius:10px}
+table.gnd-tbl{width:100%;border-collapse:collapse;font-size:12px}
+table.gnd-tbl th{
+  position:sticky;top:0;background:var(--th-bg);color:var(--th-color);
+  padding:8px 10px;text-align:start;font-weight:700;white-space:nowrap;font-size:11px;
+}
+table.gnd-tbl td{padding:7px 10px;border-bottom:1px solid var(--border-2);white-space:nowrap}
+table.gnd-tbl tbody tr:hover{background:var(--table-hover)}
+
 </style>
 </head>
 <body>
@@ -1947,7 +2009,7 @@ const I18N = {
     matrix:'Matrix Stock', matrixprofit:'Matrix Profit', overstock:'Overstock', fast:'Fast Moving Items',
     slow:'Slow Moving Items', zero:'Zero Stock', transfer:'Stock Transfer',
     transferbetween:'Branch Transfer Between',
-    purchase:'Purchase Recommendations', vendorperformance:'Vendor Performance Report', profit:'Product Profitability',
+    purchase:'Purchase Recommendations', vendorperformance:'Vendor Performance Report', gandoula:'Gondola Profit & Margin', profit:'Product Profitability',
     dept:'Department Analysis', history:'Upload History', settings:'Settings',
     search:'Search', columns:'Columns', exportExcel:'Export Excel', printPdf:'Print / PDF',
     noData:'No data available', uploadFirst:'Upload an Excel file or load the demo data to begin.',
@@ -2036,7 +2098,7 @@ const I18N = {
     matrix:'مصفوفة المخزون', matrixprofit:'مصفوفة الربح', overstock:'المخزون الزائد', fast:'أصناف سريعة الحركة',
     slow:'أصناف بطيئة الحركة', zero:'مخزون صفر', transfer:'تحويل المخزون',
     transferbetween:'تحويل بين فرعين',
-    purchase:'توصيات الشراء', vendorperformance:'تقرير أداء الموردين', profit:'ربحية الأصناف', dept:'تحليل الأقسام',
+    purchase:'توصيات الشراء', vendorperformance:'تقرير أداء الموردين', gandoula:'ربح وهامش الجندولة', profit:'ربحية الأصناف', dept:'تحليل الأقسام',
     history:'سجل الرفع', settings:'الإعدادات',
     search:'بحث', columns:'الأعمدة', exportExcel:'تصدير Excel', printPdf:'طباعة / PDF',
     noData:'لا توجد بيانات', uploadFirst:'ارفع ملف Excel أو حمّل البيانات التجريبية للبدء.',
@@ -4026,6 +4088,7 @@ const VIEWS = [
   { id:'transferbetween', icon:'⇄', label:'transferbetween' },
   { id:'purchase',  icon:'🛒', label:'purchase' },
   { id:'vendorperformance', icon:'🤝', label:'vendorperformance' },
+  { id:'gandoula', icon:'🗄️', label:'gandoula' },
   { id:'profit',    icon:'💰', label:'profit' },
   { id:'dept',      icon:'🏷️', label:'dept' },
   { id:'history',   icon:'🗂️', label:'history' },
@@ -4046,6 +4109,7 @@ const VIEW_DESC = {
   transferbetween: { en: 'Select any two branches (From Branch → To Branch) to generate an instant transfer report with Barcode & Department.', ar: 'اختر فرعين (من فرع ← إلى فرع) للحصول على تقرير تحويل فوري مع الباركود والقسم.' },
   purchase: { en: 'Suggested purchase quantities per branch (with branch codes) or combined.', ar: 'الكميات المقترح شراؤها لكل فرع أو مجمعة.' },
   vendorperformance: { en: 'Vendor-wise sales, quantity, profit and margin — switch between Branch-wise or Combined vendor view.', ar: 'مبيعات وكميات وأرباح وهوامش الموردين — مع إمكانية التبديل بين عرض حسب الفرع أو إجمالي المورد.' },
+  gandoula: { en: 'Track branch gandoulas, fill & remove dates, item code/barcode/name, profit & margin, and whether sales increased in gondola.', ar: 'متابعة الجندولات في الفروع وتواريخ التعبئة والإزالة والربح والهامش وهل زادت المبيعات داخل الجندولة.' },
   profit: { en: 'Profit, margin and sales ranking per branch (with branch codes) or combined.', ar: 'الربح ونسبة الهامش وترتيب المبيعات.' },
   dept: { en: 'Department-level rollup of sales, margin, stock and movement.', ar: 'تحليل المبيعات والهامش والمخزون على مستوى الأقسام.' },
   history: { en: 'All files processed in this browser session.', ar: 'جميع الملفات التي تمت معالجتها.' },
@@ -4265,6 +4329,7 @@ function renderView(){
     case 'transferbetween': renderTransferBetween(host); break;
     case 'purchase':        renderPurchase(host); break;
     case 'vendorperformance': renderVendorPerformance(host); break;
+    case 'gandoula':        renderGandoula(host); break;
     case 'profit':          renderProfit(host); break;
     case 'dept':            renderDept(host); break;
     case 'history':         renderHistory(host); break;
@@ -4862,6 +4927,12 @@ function renderDashboard(host){
     renderFilterBar();
     renderView();
   };
+
+  const gndDashSec = document.createElement('div');
+  gndDashSec.id = 'dashGandoulaReportSection';
+  gndDashSec.style.marginTop = '18px';
+  host.appendChild(gndDashSec);
+  renderGandoulaSection(gndDashSec, { compactDashboard: true });
 }
 function mkChart(id, cfg){
   const el = document.getElementById(id);
@@ -6894,6 +6965,666 @@ function renderMonthlyComparison(host){
     $('#mgmtExportXlsxBtn').onclick = () => exportManagementReportExcel(ctx, enrichedAll, declItems, notAvailItems);
     $('#mgmtPrintBtn').onclick = () => printHtmlSection(t('mcMgmtTitle'), document.getElementById('mgmtReportPrintable').innerHTML);
   }
+}
+
+
+/* ==================== GANDOULA PROFIT & MARGIN ENGINE ==================== */
+const GANDOULA_STORE_KEY = 'sip_gandoulas_v1';
+let gandoulaStore = [];
+try {
+  const parsedGnd = JSON.parse(localStorage.getItem(GANDOULA_STORE_KEY) || '[]');
+  if (Array.isArray(parsedGnd)){
+    gandoulaStore = parsedGnd.map(x => ({
+      ...x,
+      gandoulaName: String(x.gandoulaName || '').replace(/^Gandoula\b/i, 'Gondola')
+    }));
+  }
+} catch (e) {}
+
+function saveGandoulasToStorage(){
+  try {
+    localStorage.setItem(GANDOULA_STORE_KEY, JSON.stringify(gandoulaStore));
+  } catch (e) {}
+}
+
+function getGandoulaBranchesList(){
+  const set = new Set();
+  for (let i = 0; i < state.records.length; i++){
+    const bk = branchKeyOf(state.records[i]);
+    if (bk) set.add(bk);
+  }
+  for (let i = 0; i < gandoulaStore.length; i++){
+    if (gandoulaStore[i].branchKey) set.add(gandoulaStore[i].branchKey);
+  }
+  return [...set].sort(cmpCode);
+}
+
+function nextGandoulaNameForBranch(branchKey){
+  const existing = gandoulaStore.filter(g => !branchKey || g.branchKey === branchKey);
+  let maxN = existing.length;
+  existing.forEach(g => {
+    const m = String(g.gandoulaName || '').match(/(\d+)/);
+    if (m){
+      const n = parseInt(m[1], 10);
+      if (Number.isFinite(n) && n > maxN) maxN = n;
+    }
+  });
+  return `Gondola ${maxN + 1}`;
+}
+
+function findMatchingCatalogItem(codeOrBarInput, nameInput){
+  const qCode = normSearchText(cleanCode(codeOrBarInput || ''));
+  const qName = normSearchText(nameInput || '');
+  const list = [];
+  const seen = new Set();
+
+  if (Array.isArray(itemMaster)){
+    for (let i = 0; i < itemMaster.length; i++){
+      const m = itemMaster[i];
+      const ic = cleanCode(m.itemNo);
+      const bc = cleanCode(m.barcode);
+      const nm = toText(m.itemName);
+      const k = `${ic}::${bc}::${normSearchText(nm)}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      list.push({ itemNo: ic, barcode: bc, itemName: nm, department: toText(m.department || '') });
+    }
+  }
+
+  for (let i = 0; i < state.records.length && list.length < 4000; i++){
+    const r = state.records[i];
+    const ic = cleanCode(r.itemNo);
+    const bc = cleanCode(r.barcode);
+    const nm = toText(r.itemName);
+    if (!ic && !bc && !nm) continue;
+    const k = `${ic}::${bc}::${normSearchText(nm)}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    list.push({ itemNo: ic, barcode: bc, itemName: nm, department: toText(r.department || '') });
+  }
+
+  if (qCode){
+    const hit = list.find(it =>
+      (it.itemNo && normSearchText(it.itemNo) === qCode) ||
+      (it.barcode && normSearchText(it.barcode) === qCode)
+    ) || list.find(it =>
+      (it.itemNo && normSearchText(it.itemNo).includes(qCode)) ||
+      (it.barcode && normSearchText(it.barcode).includes(qCode))
+    );
+    if (hit) return hit;
+  }
+
+  if (qName){
+    const hit = list.find(it => it.itemName && normSearchText(it.itemName) === qName)
+      || list.find(it => it.itemName && normSearchText(it.itemName).includes(qName));
+    if (hit) return hit;
+  }
+
+  return null;
+}
+
+function searchCatalogByName(nameQuery, limit = 15){
+  const q = normSearchText(nameQuery || '');
+  const pool = [];
+  const seen = new Set();
+
+  const addCandidate = (ino, bar, name, dept) => {
+    const ic = cleanCode(ino);
+    const bc = cleanCode(bar);
+    const nm = toText(name);
+    if (!nm && !ic && !bc) return;
+    const key = `${ic}::${bc}::${normSearchText(nm)}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    pool.push({ itemNo: ic, barcode: bc, itemName: nm, department: toText(dept || '') });
+  };
+
+  if (Array.isArray(itemMaster)){
+    for (let i = 0; i < itemMaster.length; i++){
+      const m = itemMaster[i];
+      addCandidate(m.itemNo, m.barcode, m.itemName, m.department);
+    }
+  }
+  for (let i = 0; i < state.records.length && pool.length < 3500; i++){
+    const r = state.records[i];
+    addCandidate(r.itemNo, r.barcode, r.itemName, r.department);
+  }
+
+  if (!q) return pool.slice(0, limit);
+  const terms = q.split(/\s+/).filter(Boolean);
+  return pool.filter(it => {
+    const hay = normSearchText(`${it.itemName} ${it.itemNo} ${it.barcode}`);
+    return terms.every(tm => hay.includes(tm));
+  }).slice(0, limit);
+}
+
+function evaluateGandoulaEntry(entry, days){
+  const bKey = entry.branchKey || '';
+  const qCode = normSearchText(cleanCode(entry.codeOrBarcode || ''));
+  const qName = normSearchText(entry.itemName || '');
+  const startDt = entry.startDate ? new Date(entry.startDate + 'T00:00:00') : null;
+  const endDt = entry.endDate ? new Date(entry.endDate + 'T23:59:59') : null;
+
+  let matchedItemNo = cleanCode(entry.itemNo || '');
+  let matchedBarcode = cleanCode(entry.barcode || '');
+  let matchedName = entry.itemName || '';
+  let matchedDept = entry.department || '';
+
+  let totalSales = 0;
+  let totalQty = 0;
+  let totalProfit = 0;
+  let totalCost = 0;
+
+  let inWindowSales = 0;
+  let inWindowQty = 0;
+  let inWindowProfit = 0;
+  let inWindowDaysCount = 0;
+
+  let outWindowSales = 0;
+  let outWindowQty = 0;
+  let outWindowDaysCount = 0;
+
+  const inDateSet = new Set();
+  const outDateSet = new Set();
+
+  for (let i = 0; i < state.records.length; i++){
+    const r = state.records[i];
+    if (bKey && branchKeyOf(r) !== bKey) continue;
+
+    const rCode = normSearchText(cleanCode(r.itemNo));
+    const rBar = normSearchText(cleanCode(r.barcode));
+    const rName = normSearchText(r.itemName || '');
+
+    const matchByCode = qCode && ((rCode && (rCode === qCode || rCode.includes(qCode))) || (rBar && (rBar === qCode || rBar.includes(qCode))));
+    const matchByName = qName && rName && rName.includes(qName);
+
+    if (qCode ? !matchByCode : !matchByName) continue;
+
+    if (!matchedItemNo && r.itemNo) matchedItemNo = cleanCode(r.itemNo);
+    if (!matchedBarcode && r.barcode) matchedBarcode = cleanCode(r.barcode);
+    if (!matchedName && r.itemName) matchedName = r.itemName;
+    if (!matchedDept && r.department) matchedDept = r.department;
+
+    const ns = r.netSales || 0;
+    const sq = r.salesQty || 0;
+    const cs = r.cost || 0;
+    const pr = (r.profit !== null && r.profit !== undefined) ? r.profit : (ns - cs);
+
+    totalSales += ns;
+    totalQty += sq;
+    totalProfit += pr;
+    totalCost += cs;
+
+    const dt = r.salesDate instanceof Date && !isNaN(r.salesDate) ? r.salesDate : null;
+    if (dt && startDt){
+      const afterStart = dt >= startDt;
+      const beforeEnd = !endDt || dt <= endDt;
+      if (afterStart && beforeEnd){
+        inWindowSales += ns;
+        inWindowQty += sq;
+        inWindowProfit += pr;
+        inDateSet.add(fmtDate(dt));
+      } else {
+        outWindowSales += ns;
+        outWindowQty += sq;
+        outDateSet.add(fmtDate(dt));
+      }
+    }
+  }
+
+  inWindowDaysCount = inDateSet.size;
+  outWindowDaysCount = outDateSet.size;
+
+  const marginPct = totalSales !== 0 ? (totalProfit / totalSales) * 100 : null;
+  const effDays = Math.max(1, days || 30);
+
+  let salesIncreased = false;
+  let liftSummary = '';
+
+  if (startDt && (inWindowDaysCount > 0 || inWindowSales > 0 || inWindowQty > 0)){
+    const winSpan = endDt ? Math.max(1, Math.round((endDt - startDt) / 86400000) + 1) : Math.max(1, inWindowDaysCount);
+    const inDailySales = inWindowSales / winSpan;
+    const inDailyQty = inWindowQty / winSpan;
+    const baseSpan = outWindowDaysCount > 0 ? outWindowDaysCount : Math.max(1, effDays - winSpan);
+    const baseSales = outWindowSales > 0 ? outWindowSales : Math.max(0, totalSales - inWindowSales);
+    const baseQty = outWindowQty > 0 ? outWindowQty : Math.max(0, totalQty - inWindowQty);
+    const baseDailySales = baseSales / Math.max(1, baseSpan);
+    const baseDailyQty = baseQty / Math.max(1, baseSpan);
+
+    salesIncreased = (inDailyQty > baseDailyQty) || (inDailySales > baseDailySales);
+    const pctLift = baseDailySales > 0 ? (((inDailySales - baseDailySales) / baseDailySales) * 100) : (inDailySales > 0 ? 100 : 0);
+    liftSummary = `${fmtNum(inDailySales, 1)}/d vs ${fmtNum(baseDailySales, 1)}/d (${pctLift >= 0 ? '+' : ''}${fmtNum(pctLift, 1)}%)`;
+  } else {
+    const avgD = totalSales / effDays;
+    salesIncreased = totalQty > 0 && totalSales > 0;
+    liftSummary = `${fmtInt(totalQty)} qty · ${fmtNum(avgD, 1)}/d`;
+  }
+
+  return {
+    id: entry.id,
+    branchKey: bKey,
+    gandoulaName: entry.gandoulaName || 'Gondola 1',
+    itemNo: matchedItemNo || cleanCode(entry.itemNo || '') || '—',
+    barcode: matchedBarcode || cleanCode(entry.barcode || '') || '—',
+    codeOrBarcode: entry.codeOrBarcode || matchedItemNo || matchedBarcode || '—',
+    itemName: matchedName || entry.itemName || '—',
+    department: matchedDept || '—',
+    startDate: entry.startDate || '—',
+    endDate: entry.endDate || 'Active',
+    totalSales,
+    totalQty,
+    totalProfit,
+    marginPct,
+    inWindowSales,
+    inWindowQty,
+    salesIncreased,
+    liftSummary
+  };
+}
+
+function addOrUpdateGandoulaEntry(data, editId = ''){
+  const bKey = cleanCode(data.branchKey || '') || toText(data.branchKey || '');
+  const gName = toText(data.gandoulaName || '').trim() || nextGandoulaNameForBranch(bKey);
+  const rawCodeBar = cleanCode(data.codeOrBarcode || '').trim();
+  const rawName = toText(data.itemName || '').trim();
+  const startDate = (data.startDate || '').trim();
+  const endDate = (data.endDate || '').trim();
+
+  if (!bKey){
+    toast('Select or enter a Branch first', 'warn');
+    return false;
+  }
+  if (!rawCodeBar && !rawName){
+    toast('Enter Item Code / Barcode or Item Name', 'warn');
+    return false;
+  }
+
+  const catMatch = findMatchingCatalogItem(rawCodeBar, rawName);
+  const itemNo = cleanCode(data.itemNo) || (catMatch ? catMatch.itemNo : (/^\d+$/.test(rawCodeBar) && rawCodeBar.length <= 8 ? rawCodeBar : ''));
+  const barcode = cleanCode(data.barcode) || (catMatch ? catMatch.barcode : (/^\d{8,}$/.test(rawCodeBar) ? rawCodeBar : ''));
+  const finalName = rawName || (catMatch ? catMatch.itemName : rawCodeBar);
+  const dept = (catMatch && catMatch.department) ? catMatch.department : '';
+
+  if (editId){
+    const idx = gandoulaStore.findIndex(x => x.id === editId);
+    if (idx >= 0){
+      gandoulaStore[idx] = {
+        ...gandoulaStore[idx],
+        branchKey: bKey,
+        gandoulaName: gName,
+        codeOrBarcode: rawCodeBar || itemNo || barcode,
+        itemNo,
+        barcode,
+        itemName: finalName,
+        department: dept,
+        startDate,
+        endDate
+      };
+      saveGandoulasToStorage();
+      toast('Gondola updated ✔', 'ok');
+      return true;
+    }
+  }
+
+  const newEntry = {
+    id: 'gnd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    branchKey: bKey,
+    gandoulaName: gName,
+    codeOrBarcode: rawCodeBar || itemNo || barcode,
+    itemNo,
+    barcode,
+    itemName: finalName,
+    department: dept,
+    startDate,
+    endDate,
+    createdAt: Date.now()
+  };
+  gandoulaStore.push(newEntry);
+  saveGandoulasToStorage();
+  toast(`${gName} added to Branch ${bKey} ✔`, 'ok');
+  return true;
+}
+
+function cancelGandoulaEntry(id){
+  if (!id) return;
+  const before = gandoulaStore.length;
+  gandoulaStore = gandoulaStore.filter(g => g.id !== id);
+  if (gandoulaStore.length !== before){
+    saveGandoulasToStorage();
+    toast('Gondola cancelled / removed ✔', 'ok');
+    renderView();
+  }
+}
+
+function cancelEntireGandoulaGroup(branchKey, gandoulaName){
+  const before = gandoulaStore.length;
+  gandoulaStore = gandoulaStore.filter(g => !(g.branchKey === branchKey && g.gandoulaName === gandoulaName));
+  if (gandoulaStore.length !== before){
+    saveGandoulasToStorage();
+    toast(`${gandoulaName} cancelled in Branch ${branchKey} ✔`, 'ok');
+    renderView();
+  }
+}
+
+function renderGandoulaSection(container, opt = {}){
+  if (!container) return;
+  const isAr = state.lang === 'ar';
+  const compact = !!opt.compactDashboard;
+  const branches = getGandoulaBranchesList();
+  const days = reportingDays();
+  const opts = state.reportOpts;
+
+  const selBr = opts.gndBranch || '';
+  const selGnd = opts.gndNameFilter || '';
+  const editId = opts.gndEditId || '';
+  const editObj = editId ? gandoulaStore.find(x => x.id === editId) : null;
+
+  const evaluated = gandoulaStore
+    .filter(g => (!selBr || g.branchKey === selBr) && (!selGnd || g.gandoulaName === selGnd))
+    .map(g => evaluateGandoulaEntry(g, days));
+
+  const gndGroupMap = new Map();
+  gandoulaStore.forEach(g => {
+    if (selBr && g.branchKey !== selBr) return;
+    const key = `${g.branchKey || '—'}||${g.gandoulaName || 'Gondola 1'}`;
+    if (!gndGroupMap.has(key)){
+      gndGroupMap.set(key, { branchKey: g.branchKey || '—', gandoulaName: g.gandoulaName || 'Gondola 1', count: 0 });
+    }
+    gndGroupMap.get(key).count++;
+  });
+  const gandoulaGroups = [...gndGroupMap.values()];
+
+  const totSales = evaluated.reduce((s, r) => s + r.totalSales, 0);
+  const totProfit = evaluated.reduce((s, r) => s + r.totalProfit, 0);
+  const totMargin = totSales !== 0 ? (totProfit / totSales) * 100 : null;
+  const gainedCount = evaluated.filter(r => r.salesIncreased).length;
+
+  const defaultNewGndName = editObj ? editObj.gandoulaName : nextGandoulaNameForBranch(selBr || branches[0] || '');
+
+  container.innerHTML = `
+    <div class="gnd-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <div>
+          <h3 style="margin:0;font-size:14px;font-weight:800">🗄️ ${t('gandoula')} ${compact ? (isAr ? '(تقرير الداشبورد التلقائي)' : '(Live Dashboard Report)') : ''}</h3>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${isAr
+            ? 'أضف الجندولات وأصنافها (كود الصنف أو الباركود + البحث بالاسم + تاريخ التعبئة وتاريخ الإزالة) وتابع زيادة المبيعات والربح والهامش.'
+            : 'Add gandoulas and items (Item Code or Barcode + Item Name search + Gandoula Start & End Dates) and track sales lift, profit & margin.'}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span class="badge b">${gandoulaGroups.length} Gandoulas</span>
+          <span class="badge g">${gainedCount}/${evaluated.length} Sales Up</span>
+          ${!compact ? `<button type="button" class="btn sm" id="gndExportBtn">⤓ ${t('exportExcel')}</button>` : `<button type="button" class="btn sm" onclick="setView('gandoula')">⛶ ${t('gandoula')}</button>`}
+        </div>
+      </div>
+
+      <div class="gnd-form-grid" id="gndFormBox">
+        <div class="gnd-field">
+          <label>${t('fBranch')}</label>
+          <select id="gndFormBranch">
+            <option value="">${isAr ? 'اختر الفرع' : 'Select Branch'}</option>
+            ${branches.map(b => `<option value="${esc(b)}" ${(editObj ? editObj.branchKey : selBr) === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="gnd-field">
+          <label>${isAr ? 'اسم / رقم الجندولة' : 'Gondola Name / #'} <button type="button" id="gndQuickNewBtn" class="btn sm" style="padding:1px 6px;font-size:10px;height:18px;margin-inline-start:4px">+ New</button></label>
+          <input type="text" id="gndFormName" value="${esc(defaultNewGndName)}" placeholder="e.g. Gondola 1">
+        </div>
+
+        <div class="gnd-field">
+          <label>${t('fItemOrBarcode')}</label>
+          <input type="text" id="gndFormCodeBar" value="${esc(editObj ? editObj.codeOrBarcode : '')}" placeholder="${isAr ? 'كود الصنف أو الباركود' : 'Item code or barcode'}" autocomplete="off">
+        </div>
+
+        <div class="gnd-field">
+          <label>${t('fItemName')} (${t('search')})</label>
+          <input type="text" id="gndFormItemName" value="${esc(editObj ? editObj.itemName : '')}" placeholder="${isAr ? 'ابحث باسم الصنف...' : 'Search item name...'}" autocomplete="off">
+          <div class="gnd-suggest-box" id="gndNameSuggestBox"></div>
+        </div>
+
+        <div class="gnd-field">
+          <label>${isAr ? 'تاريخ بدء الجندولة (تعبئة)' : 'Gondola Start Date'}</label>
+          <input type="date" id="gndFormStart" value="${esc(editObj ? editObj.startDate : '')}">
+        </div>
+
+        <div class="gnd-field">
+          <label>${isAr ? 'تاريخ نهاية الجندولة (إزالة)' : 'Gondola End Date'}</label>
+          <input type="date" id="gndFormEnd" value="${esc(editObj ? editObj.endDate : '')}">
+        </div>
+
+        <div class="gnd-field" style="flex-direction:row;gap:6px;align-items:center">
+          <button type="button" class="btn primary sm" id="gndSaveBtn" style="height:31px">${editId ? (isAr ? 'تحديث' : 'Update') : ('＋ ' + (isAr ? 'إضافة جندولة' : 'Add Gandoula'))}</button>
+          ${editId ? `<button type="button" class="btn sm" id="gndCancelEditBtn" style="height:31px">${t('cancel') || 'Cancel'}</button>` : ''}
+        </div>
+      </div>
+
+      <div class="gnd-chips-wrap">
+        <span style="font-size:11px;font-weight:800;color:var(--muted)">${isAr ? 'الجندولات المضافة:' : 'Active Gondolas:'}</span>
+        <button type="button" class="gnd-chip ${selGnd === '' ? 'active' : ''}" data-gnd="">${t('all')} (${gandoulaStore.filter(g => !selBr || g.branchKey === selBr).length})</button>
+        ${gandoulaGroups.map(gg => `
+          <span class="gnd-chip ${selGnd === gg.gandoulaName ? 'active' : ''}" data-gnd="${esc(gg.gandoulaName)}" data-br="${esc(gg.branchKey)}">
+            🏬 ${esc(gg.branchKey)} · ${esc(gg.gandoulaName)} (${gg.count})
+            <button type="button" class="btn sm danger gnd-cancel-grp" data-br="${esc(gg.branchKey)}" data-gname="${esc(gg.gandoulaName)}" title="${isAr ? 'إلغاء الجندولة' : 'Cancel Gondola'}" style="padding:0 5px;height:18px;font-size:10px;line-height:1">✕</button>
+          </span>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="gnd-summary-kpis">
+      <div class="gnd-mini-kpi"><div class="gl">${t('totalNetSales')}</div><div class="gv">${fmtNum(totSales)}</div></div>
+      <div class="gnd-mini-kpi"><div class="gl">${t('totalProfit')}</div><div class="gv" style="color:${totProfit < 0 ? 'var(--red)' : 'var(--green-d)'}">${fmtNum(totProfit)}</div></div>
+      <div class="gnd-mini-kpi"><div class="gl">${t('marginPct')}</div><div class="gv">${totMargin === null ? '—' : fmtNum(totMargin, 1) + '%'}</div></div>
+      <div class="gnd-mini-kpi"><div class="gl">${isAr ? 'زيادة المبيعات' : 'Sales Lift'}</div><div class="gv">${gainedCount} / ${evaluated.length}</div></div>
+    </div>
+
+    <div class="gnd-tbl-wrap">
+      <table class="gnd-tbl">
+        <thead>
+          <tr>
+            <th>${t('branchNo')}</th>
+            <th>${isAr ? 'الجندولة' : 'Gandoula'}</th>
+            <th>${t('itemNo')}</th>
+            <th>${t('barcode')}</th>
+            <th>${t('itemName')}</th>
+            <th>${isAr ? 'تاريخ التعبئة' : 'Fill Date'}</th>
+            <th>${isAr ? 'تاريخ الإزالة' : 'Remove Date'}</th>
+            <th style="text-align:end">${t('salesQty')}</th>
+            <th style="text-align:end">${t('netSales')}</th>
+            <th style="text-align:end">${t('profit')}</th>
+            <th style="text-align:end">${t('marginPct')}</th>
+            <th>${isAr ? 'نتيجة المبيعات' : 'Sales Result'}</th>
+            <th>${t('actions')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${evaluated.length ? evaluated.map(r => `
+            <tr>
+              <td><span class="badge b">${esc(r.branchKey || '—')}</span></td>
+              <td><b>${esc(r.gandoulaName)}</b></td>
+              <td>${esc(r.itemNo)}</td>
+              <td>${esc(r.barcode)}</td>
+              <td>${esc(r.itemName)}</td>
+              <td>${esc(r.startDate)}</td>
+              <td>${esc(r.endDate)}</td>
+              <td class="num">${fmtInt(r.totalQty)}</td>
+              <td class="num">${fmtNum(r.totalSales)}</td>
+              <td class="num ${r.totalProfit < 0 ? 'cell-zero' : 'cell-pos'}">${fmtNum(r.totalProfit)}</td>
+              <td class="num">${r.marginPct === null ? '—' : fmtNum(r.marginPct, 1) + '%'}</td>
+              <td>${r.salesIncreased
+                ? `<span class="badge g">▲ ${isAr ? 'زادت المبيعات' : 'Sales Up'}</span> <span style="font-size:10.5px;color:var(--muted)">${esc(r.liftSummary)}</span>`
+                : `<span class="badge a">▼ ${isAr ? 'لم تزد / تراجعت' : 'No Gain'}</span> <span style="font-size:10.5px;color:var(--muted)">${esc(r.liftSummary)}</span>`}</td>
+              <td>
+                <button type="button" class="btn sm gnd-edit-row" data-id="${esc(r.id)}" style="padding:2px 7px;font-size:11px">✎ ${isAr ? 'تعديل' : 'Change'}</button>
+                <button type="button" class="btn sm danger gnd-del-row" data-id="${esc(r.id)}" style="padding:2px 7px;font-size:11px">✕ ${isAr ? 'إلغاء' : 'Cancel'}</button>
+              </td>
+            </tr>
+          `).join('') : `<tr><td colspan="13" style="text-align:center;padding:20px;color:var(--muted)">${isAr ? 'لا توجد جندولات مضافة بعد. استخدم النموذج أعلاه لإضافة جندولة.' : 'No gondolas added yet. Use the form above to add one.'}</td></tr>`}
+        </tbody>
+      </table>
+    </div>`;
+
+  const brSel = container.querySelector('#gndFormBranch');
+  const nameInp = container.querySelector('#gndFormName');
+  const codeBarInp = container.querySelector('#gndFormCodeBar');
+  const itemNameInp = container.querySelector('#gndFormItemName');
+  const sugBox = container.querySelector('#gndNameSuggestBox');
+  const startInp = container.querySelector('#gndFormStart');
+  const endInp = container.querySelector('#gndFormEnd');
+  const saveBtn = container.querySelector('#gndSaveBtn');
+  const cancelEditBtn = container.querySelector('#gndCancelEditBtn');
+  const quickNewBtn = container.querySelector('#gndQuickNewBtn');
+
+  if (brSel){
+    brSel.onchange = () => {
+      opts.gndBranch = brSel.value;
+      if (!editId && nameInp){
+        nameInp.value = nextGandoulaNameForBranch(brSel.value);
+      }
+    };
+  }
+
+  if (quickNewBtn){
+    quickNewBtn.onclick = () => {
+      opts.gndEditId = '';
+      if (nameInp) nameInp.value = nextGandoulaNameForBranch(brSel ? brSel.value : selBr);
+      if (codeBarInp) codeBarInp.value = '';
+      if (itemNameInp) itemNameInp.value = '';
+      if (startInp) startInp.value = '';
+      if (endInp) endInp.value = '';
+      renderView();
+    };
+  }
+
+  const paintSuggestions = (q) => {
+    if (!sugBox) return;
+    const matches = searchCatalogByName(q, 14);
+    if (!matches.length){
+      sugBox.classList.remove('show');
+      sugBox.innerHTML = '';
+      return;
+    }
+    sugBox.innerHTML = matches.map((m, idx) => `
+      <div class="gnd-suggest-item" data-idx="${idx}">
+        <b>${esc(m.itemName || '—')}</b>
+        <span style="font-size:10.5px;color:var(--muted)">${m.itemNo ? 'Code: ' + esc(m.itemNo) : ''} ${m.barcode ? '· Barcode: ' + esc(m.barcode) : ''}</span>
+      </div>
+    `).join('');
+    sugBox.classList.add('show');
+    sugBox.querySelectorAll('.gnd-suggest-item').forEach((el, i) => {
+      el.onmousedown = (ev) => {
+        ev.preventDefault();
+        const picked = matches[i];
+        if (!picked) return;
+        if (itemNameInp) itemNameInp.value = picked.itemName || '';
+        if (codeBarInp) codeBarInp.value = picked.barcode || picked.itemNo || '';
+        sugBox.classList.remove('show');
+      };
+    });
+  };
+
+  if (itemNameInp){
+    itemNameInp.addEventListener('input', () => paintSuggestions(itemNameInp.value));
+    itemNameInp.addEventListener('focus', () => paintSuggestions(itemNameInp.value));
+    itemNameInp.addEventListener('blur', () => setTimeout(() => sugBox && sugBox.classList.remove('show'), 140));
+  }
+
+  if (codeBarInp){
+    codeBarInp.addEventListener('change', () => {
+      const m = findMatchingCatalogItem(codeBarInp.value, '');
+      if (m && itemNameInp && !itemNameInp.value.trim()){
+        itemNameInp.value = m.itemName || '';
+      }
+    });
+  }
+
+  if (saveBtn){
+    saveBtn.onclick = () => {
+      const ok = addOrUpdateGandoulaEntry({
+        branchKey: brSel ? brSel.value : selBr,
+        gandoulaName: nameInp ? nameInp.value : '',
+        codeOrBarcode: codeBarInp ? codeBarInp.value : '',
+        itemName: itemNameInp ? itemNameInp.value : '',
+        startDate: startInp ? startInp.value : '',
+        endDate: endInp ? endInp.value : ''
+      }, editId);
+      if (ok){
+        opts.gndEditId = '';
+        renderView();
+      }
+    };
+  }
+
+  if (cancelEditBtn){
+    cancelEditBtn.onclick = () => {
+      opts.gndEditId = '';
+      renderView();
+    };
+  }
+
+  container.querySelectorAll('.gnd-chip[data-gnd]').forEach(ch => {
+    ch.onclick = (ev) => {
+      if (ev.target.closest('.gnd-cancel-grp')) return;
+      opts.gndNameFilter = ch.dataset.gnd || '';
+      renderView();
+    };
+  });
+
+  container.querySelectorAll('.gnd-cancel-grp').forEach(btn => {
+    btn.onclick = (ev) => {
+      ev.stopPropagation();
+      cancelEntireGandoulaGroup(btn.dataset.br || '', btn.dataset.gname || '');
+    };
+  });
+
+  container.querySelectorAll('.gnd-edit-row').forEach(btn => {
+    btn.onclick = () => {
+      opts.gndEditId = btn.dataset.id || '';
+      renderView();
+    };
+  });
+
+  container.querySelectorAll('.gnd-del-row').forEach(btn => {
+    btn.onclick = () => {
+      cancelGandoulaEntry(btn.dataset.id || '');
+    };
+  });
+
+  const expBtn = container.querySelector('#gndExportBtn');
+  if (expBtn){
+    expBtn.onclick = () => {
+      if (!evaluated.length){ toast(t('noData'), 'warn'); return; }
+      const wb = XLSX.utils.book_new();
+      const sheetRows = evaluated.map(r => ({
+        Branch: r.branchKey,
+        Gandoula: r.gandoulaName,
+        Item_Code: r.itemNo,
+        Barcode: r.barcode,
+        Item_Name: r.itemName,
+        Fill_Date: r.startDate,
+        Remove_Date: r.endDate,
+        Sales_Qty: r.totalQty,
+        Net_Sales: +r.totalSales.toFixed(2),
+        Profit: +r.totalProfit.toFixed(2),
+        Margin_Pct: r.marginPct !== null ? +r.marginPct.toFixed(2) : '',
+        Sales_Increased: r.salesIncreased ? 'Yes' : 'No',
+        Comparison: r.liftSummary
+      }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sheetRows), 'Gondola_Report');
+      XLSX.writeFile(wb, `Gondola_Profit_Margin_${fmtDate(new Date())}.xlsx`);
+      toast(t('exportExcel') + ' ✔', 'ok');
+    };
+  }
+}
+
+function renderGandoula(host){
+  const desc = VIEW_DESC.gandoula;
+  host.innerHTML = `
+    <div class="view-head">
+      <h2>${t('gandoula')}</h2>
+      <p class="desc">${desc[state.lang] || desc.en}</p>
+    </div>
+    <div id="gandoulaMainHost"></div>`;
+  renderGandoulaSection(host.querySelector('#gandoulaMainHost'), { compactDashboard: false });
 }
 
 /* ============ 9. SMART LOOKUP (scan / barcode+code+name + subfilter + image) ============ */
